@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:8000
+
+### Health check (also shows which providers are configured; never shows keys)
+GET {{baseUrl}}/health
+
+### OpenAPI docs are at {{baseUrl}}/docs (Swagger UI) and {{baseUrl}}/redoc
+GET {{baseUrl}}/openapi.json
