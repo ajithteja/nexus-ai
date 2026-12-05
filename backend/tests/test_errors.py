@@ -38,7 +38,9 @@ def test_unknown_route_uses_error_schema():
 def test_app_error_maps_code_message_status():
     res = make_client().get("/_boom_app")
     assert res.status_code == 404
-    assert res.json() == {"error": {"code": "document_not_found", "message": "No such document"}}
+    err = res.json()["error"]
+    assert (err["code"], err["message"]) == ("document_not_found", "No such document")
+    assert len(err["request_id"]) == 32  # added by the request-ID middleware
 
 
 def test_validation_error_lists_fields():
