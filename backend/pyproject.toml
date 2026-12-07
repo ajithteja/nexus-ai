@@ -4,9 +4,11 @@ version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.12"
 dependencies = [
+    "asyncpg>=0.32.0",
     "fastapi>=0.165.1",
     "opentelemetry-api>=1.44,<1.46",
     "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
     "uvicorn[standard]>=0.55.0",
 ]
 
@@ -14,12 +16,16 @@ dependencies = [
 dev = [
     "httpx>=0.29.0",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-m 'not live'"
+markers = ["live: hits real services (DB, LLM providers); excluded by default, run with -m live"]
 
 [tool.ruff]
 line-length = 100
